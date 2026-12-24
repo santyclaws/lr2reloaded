@@ -1,4 +1,4 @@
-# Checks on every push that the mod still builds and the scripts parse. Releases are uploaded by hand.
+# Checks on every push that the mod still builds and the scripts parse.
 name: build
 on:
   push:

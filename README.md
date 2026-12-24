@@ -7,6 +7,8 @@ are **not** included: you need your own copy of the game.
 > LEGO is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this project. This is a free fan project with
 > no connection to the LEGO Group or to the game's developers and publishers.
 
+**[Download LR2 Reloaded 1.0.0 (zip)](https://github.com/santyclaws/lr2reloaded/raw/main/download/LR2-Reloaded-1.0.0.zip)** and follow the [install steps](#install). This version has had little testing so far.
+
 ## Features
 **Online**
 - Races by direct IP (UDP port 2302) with a lobby and chat. Every PC runs the same race in lockstep. Played with 2 players so far;
@@ -32,7 +34,7 @@ are **not** included: you need your own copy of the game.
 You need Windows 10 or 11 and the European retail version of the game (EXE of 1,400,832 bytes). With any other EXE the mod switches
 itself off and the game runs as before.
 
-1. Download the zip from **Releases** and unpack it into the game folder, the one with `LEGO Racers 2.exe`.
+1. Download [`LR2-Reloaded-1.0.0.zip`](https://github.com/santyclaws/lr2reloaded/raw/main/download/LR2-Reloaded-1.0.0.zip) and unpack it into the game folder, the one with `LEGO Racers 2.exe`.
 2. Recommended: copy the **x32** `d3d8.dll` and `d3d9.dll` from [DXVK](https://github.com/doitsujin/dxvk/releases) into the same folder.
    This needs a graphics card with Vulkan. The ReShade looks only work with DXVK. Delete the two files to go back.
 3. Insert the game disc, or mount your disc image. An image at `Disc\Lego_Racers_2.iso` in the game folder is mounted for you.
@@ -77,6 +79,7 @@ of the game's memory.
 | Path | What |
 |---|---|
 | `src/lr2online.c` | the whole mod; comments give the EXE addresses it hooks |
+| `download/` | the zip for players: the built DLL plus everything in `launcher/` |
 | `launcher/` | everything players need besides the DLL: launcher, settings, player guide, graphics looks |
 | `docs/` | modding guide and byte-level format notes |
 | `tools/editor/` | archive unpacker, model / texture / terrain / world tools, Blender import and export |
