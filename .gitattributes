@@ -1,0 +1,9 @@
+* text=auto
+# Windows scripts and settings: always CRLF, also in the zip GitHub makes
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+launcher/*.ini text eol=crlf
+launcher/*.txt text eol=crlf
+*.sh text eol=lf
+*.dll binary
+*.png binary

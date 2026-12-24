@@ -1,0 +1,44 @@
+# Builds the mod on every push. Pushing a tag like v1.0.0 also creates a draft release with the zip attached.
+name: build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 zip
+      - run: sh package.sh
+      - name: Check the scripts parse
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem launcher, tools -Recurse -Filter *.ps1) {
+            $e = $null; [void][Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$e)
+            if ($e.Count) { $bad++; $e }
+          }
+          exit $bad
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: LR2-Reloaded
+          path: |
+            build/*.zip
+            build/SHA256SUMS.txt
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: LR2-Reloaded
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --title "LR2 Reloaded $GITHUB_REF_NAME" --notes-file SHA256SUMS.txt *.zip
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,41 @@
+# ---- the game itself: copyrighted, never commit ----
+/LEGO Racers 2/
+LEGO Racers 2.exe
+Disc/
+[Gg]ame [Dd]ata/
+*.gtc
+*.GTC
+*.iso
+*.img
+*.mpg
+
+# ---- game-format assets, tracks and other mod files: never commit ----
+mods/
+*.MIP
+*.MD2
+*.WRL
+*.TDF
+*.BSB
+*.BSA
+
+# ---- made while playing or testing ----
+*.log
+*.bmp
+UserData/
+Saved Games/
+_work/
+upnp-open.txt
+ReShadePreset.ini
+lr2online.ini
+!/launcher/lr2online.ini
+
+# what the launcher downloads: not ours to share (see THIRD-PARTY.md)
+/launcher/reshade/
+downloaded/
+
+# ---- build output ----
+/build/
+*.o
+*.zip
+__pycache__/
+*.pyc

@@ -1,0 +1,94 @@
+LR2 Reloaded - playing online
+=============================
+
+An unofficial mod for LEGO Racers 2. Not affiliated with the LEGO Group.
+
+Start the game with Play.bat. A launcher window opens: type your racer
+name, choose Host, Join or Offline, pick a graphics look and press PLAY.
+(Play-Console.bat does the same in a text window.)
+
+FIRST TIME ONLY
+- If it asks to turn on Windows "DirectPlay", say Yes and accept the
+  admin prompt. It is part of Windows, just switched off by default.
+
+HOSTING (one player)
+1. Your router must forward UDP port 2302 to your PC. Set it up by hand
+   (router admin page > Port forwarding > UDP 2302 > this PC's address,
+   which the launcher shows as "home network").
+   Or, if your router has UPnP switched on, set UPnP=1 in lr2online.ini:
+   the launcher then opens the port itself and closes it when the game
+   exits. Keep the launcher window open while you play.
+2. Choose "Host an online game". The launcher shows your public IP
+   address. Send it to your friends.
+3. Under "Who may join", type your friends' public IP addresses,
+   separated by commas (they can search "what is my ip"). Only those
+   addresses get through the firewall. * lets anyone in who has your
+   address - avoid it.
+4. Press PLAY and accept the admin prompt (it sets the firewall rule).
+5. In the game: 2 PLAYER > NETWORK > HOST, pick world, track and laps,
+   name, racer and car, then wait in the lobby.
+6. When your friends appear in the lobby list, choose START GAME.
+
+JOINING (everyone else)
+1. Choose "Join an online game", type the host's public IP address and
+   press PLAY.
+2. In the game: 2 PLAYER > NETWORK > JOIN, pick name, racer and car,
+   select the host's game in the list and press Enter.
+
+Everyone needs the same version of the mod, and the same files in mods\.
+
+3 OR MORE PLAYERS (not tested yet)
+The game connects every PC to every other PC, not only to the host. So:
+- When joining, type the host's address first and then the other players'
+  addresses, separated by commas.
+- Over the internet every player, not only the host, may have to forward
+  UDP port 2302 and set LocalPort=2302 in lr2online.ini. On a home network
+  or a shared VPN that is not needed.
+
+IN THE LOBBY
+- CHAT: select CHAT, type, press Enter.
+- HEROES: pick one on the character screen (where you choose your
+  racer). After the normal characters come Rocket Racer, Sam and Alexis
+  Sanister, the Xalax racers, Riegel, Johnny Thunder and many more, with
+  their name shown at the top. Pick their car on the car screen.
+  The last two entries are THE BERG and RIEGEL'S MARS MECH: you race as
+  the giant ice monster or the walking mech.
+- Your pick is announced in the lobby chat by itself. You can also type
+  "berg", "mech" or "normal" in the chat.
+
+HOST CHAT COMMANDS (type in the lobby chat before starting)
+- bots 3        add 3 computer racers (0-6)
+- speed:2       car speed x2 for everyone (speed:1 = normal, speed:0.5 ...)
+- engine:1      engine upgrade for every car (0 = none, 1 = fully upgraded
+                like in adventure mode, up to 3 = silly)
+- grip:1        tyre grip upgrade for every car (same scale)
+- berg          EVERYONE (players and bots) races as the Berg
+- mech          everyone races as Riegel's Mars mech
+- normal        back to everyone choosing their own character
+
+DURING A RACE
+- Home          back to your last checkpoint (End = split-screen player 2)
+- Esc           pause. Online, everyone waits until you continue. Quitting
+                takes everyone back to the lobby.
+- Single player: press Esc and type  speed2x  (or speed0.5x, speed1x to go
+  back). The default is in lr2online.ini, [Game] CarSpeed=1.
+- Shift+F2      ReShade menu, Scroll Lock = effects on/off (if you use a look)
+- The PCs compare their races every 3 seconds. If one has drifted apart,
+  the host sees "DRIFT AT 12S - P2'S RACE DIFFERS".
+
+AFTER A RACE
+- The host gets an END OF RACE menu: PLAY AGAIN (same race) or QUIT.
+  After QUIT the host picks the next world and track while everyone else
+  waits in the lobby.
+- Known issue: the game can sometimes crash when going back to the lobby
+  or loading the next race. If that happens, everyone restarts Play.bat and
+  joins again.
+
+IF YOU CAN'T CONNECT
+- Check the host's port forward (UDP 2302) and that everyone typed the
+  right IP addresses (public ones, not 192.168.x.x).
+- Everyone runs Play.bat again and re-enters the addresses. Home internet
+  addresses can change from day to day.
+
+Settings are in lr2online.ini. The log for troubleshooting is
+lr2online.log in this folder.
